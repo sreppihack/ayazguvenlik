@@ -18,7 +18,7 @@
 
     <fieldset>
       <legend>Müşteri bilgileri</legend>
-      <label>Firma / kurum adı<input id="firma" value="" placeholder="Örn. Başağaç Mahallesi Muhtarlığı"></label>
+      <label>Firma / kurum adı<input id="firma" placeholder="Örn. Başağaç Mahallesi Muhtarlığı"></label>
       <div class="row2">
         <label>Yetkili kişi<input id="yetkili" placeholder="Ad Soyad"></label>
         <label>Telefon<input id="tel" placeholder="05xx xxx xx xx"></label>
@@ -61,6 +61,13 @@
       <label>Genel koşullar (her satır bir madde)
         <textarea id="kosullar" rows="6"></textarea>
       </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Logo</legend>
+      <p id="logoStatus" class="hint" style="margin:0 0 8px">Logo aranıyor…</p>
+      <label>Kendi logonu yükle (PNG / JPG / SVG)<input id="logoFile" type="file" accept="image/*"></label>
+      <button type="button" id="logoClear" class="ghost">Yüklenen logoyu kaldır</button>
     </fieldset>
 
     <div class="actions">
