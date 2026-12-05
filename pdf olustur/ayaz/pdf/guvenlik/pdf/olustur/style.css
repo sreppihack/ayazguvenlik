@@ -1,0 +1,104 @@
+:root{
+  --slate:#16191d; --steel:#59636f; --mist:#eef1f4; --line:#d9dee4;
+  --teal:#0e8f8a; --teal-d:#0a6f6b; --paper:#ffffff;
+  font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#e3e7ec;color:var(--slate);font-size:14px}
+.topbar{background:var(--slate);color:#fff;padding:12px 24px;display:flex;gap:14px;align-items:baseline}
+.topbar span{color:#9aa5b1;font-size:13px}
+
+.layout{display:grid;grid-template-columns:minmax(320px,430px) 1fr;gap:24px;padding:24px;align-items:start}
+@media(max-width:1300px){.layout{grid-template-columns:1fr}}
+
+.panel{background:#fff;border-radius:10px;padding:18px 20px 22px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:14px 0 6px}
+fieldset:first-of-type{border-top:0;padding-top:0}
+legend{font-weight:700;font-size:15px;padding:0 8px 0 0;float:left;width:100%;margin-bottom:8px}
+fieldset > *{clear:both}
+label{display:block;font-size:12px;color:var(--steel);margin-bottom:10px}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font:inherit;color:var(--slate);background:#fff}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:520px){.row2,.row3{grid-template-columns:1fr}}
+
+.item{display:grid;grid-template-columns:1fr 62px 66px 92px 28px;gap:6px;align-items:end;margin-bottom:8px}
+.item label{margin:0}
+.item input,.item select{margin-top:2px;padding:7px 6px}
+.item .del{height:34px;border:0;background:none;color:#b3402f;font-size:20px;cursor:pointer;border-radius:6px}
+.item .del:hover{background:#fbeae7}
+.item small{display:block;font-size:11px;color:var(--steel)}
+@media(max-width:520px){.item{grid-template-columns:1fr 1fr}.item .d{grid-column:1/-1}}
+
+button{font:inherit;cursor:pointer;border-radius:6px;padding:9px 16px;border:1px solid var(--line);background:#fff;color:var(--slate)}
+button.primary{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+button.primary:hover{background:var(--teal-d)}
+button.ghost:hover{background:var(--mist)}
+button.danger{color:#b3402f}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hint{font-size:12px;color:var(--steel);margin:10px 0 0}
+
+.preview{min-width:0}
+.sheet-wrap{overflow-x:auto;padding-bottom:12px}
+
+/* ---------- Teklif belgesi (A4 = 794px) ---------- */
+.sheet{width:794px;min-height:1122px;margin:0 auto;background:var(--paper);display:flex;
+  font-size:11.5px;line-height:1.45;color:var(--slate);box-shadow:0 4px 18px rgba(0,0,0,.15)}
+.side{width:226px;flex:none;background:var(--slate);color:#e6eaee;padding:30px 20px 24px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.brand img{max-width:100%;max-height:60px}
+.brand svg{flex:none}
+.brand b{display:block;font-size:17px;color:#fff;letter-spacing:.2px;line-height:1.1}
+.brand span{display:block;font-size:9.5px;color:#8f9aa6;margin-top:3px}
+.side h4{margin:0 0 6px;font-size:10px;font-weight:600;color:#6fd3cd;letter-spacing:.3px}
+.side section{margin-bottom:20px;padding-top:10px;border-top:1px solid #2c333a}
+.side dl{margin:0}
+.side dt{font-size:9.5px;color:#8f9aa6;margin-top:6px}
+.side dd{margin:0;font-size:11.5px;color:#fff;word-break:break-word}
+.side .push{margin-top:auto}
+.side .contact div{margin-bottom:4px;font-size:10.5px;word-break:break-all}
+
+.main{flex:1;padding:30px 28px 24px;display:flex;flex-direction:column;min-width:0}
+.main h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-.5px;line-height:1}
+.main .sub{margin:6px 0 0;color:var(--steel);font-size:12px}
+.rule{height:4px;width:54px;background:var(--teal);margin:14px 0 16px;border-radius:2px}
+.lead{margin:0 0 14px;color:#38424c}
+
+table.t{width:100%;border-collapse:collapse;margin-top:4px}
+.t th{background:var(--mist);text-align:left;font-size:10px;font-weight:700;padding:7px 8px;border-bottom:2px solid var(--slate);color:var(--slate)}
+.t td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.t tr{page-break-inside:avoid;break-inside:avoid}
+.t .n{width:26px;color:var(--steel)}
+.t .r{text-align:right;white-space:nowrap}
+.t .c{text-align:center;white-space:nowrap}
+.t td.name{font-weight:600}
+
+.totals{align-self:flex-end;width:250px;margin-top:14px;page-break-inside:avoid}
+.totals div{display:flex;justify-content:space-between;padding:5px 8px}
+.totals .grand{background:var(--slate);color:#fff;font-size:13.5px;font-weight:700;padding:9px 10px;margin-top:4px;border-radius:3px}
+.totals .grand span:last-child{color:#6fd3cd}
+
+.blk{margin-top:18px;page-break-inside:avoid}
+.blk h3{margin:0 0 6px;font-size:11px;padding-left:8px;border-left:3px solid var(--teal)}
+.blk ul{margin:0;padding-left:18px;color:#38424c}
+.blk li{margin-bottom:2px}
+.blk p{margin:0;color:#38424c;white-space:pre-wrap}
+
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px;page-break-inside:avoid}
+.sign div{border:1px solid var(--line);border-radius:4px;height:92px;padding:8px 10px;font-size:10px;color:var(--steel)}
+
+.badges{margin-top:auto;padding-top:20px;display:flex;gap:14px;font-size:10px;color:var(--teal-d);font-weight:600;border-top:1px solid var(--line);flex-wrap:wrap}
+.badges span::before{content:"✓ ";}
+.foot{margin-top:8px;font-size:9.5px;color:var(--steel)}
+
+/* ---------- Yazdırma ---------- */
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .topbar,.panel{display:none!important}
+  .layout{display:block;padding:0}
+  .sheet-wrap{overflow:visible;padding:0}
+  .sheet{box-shadow:none;margin:0}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
