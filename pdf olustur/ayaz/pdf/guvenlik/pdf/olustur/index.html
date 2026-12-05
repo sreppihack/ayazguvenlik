@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayaz Güvenlik | Teklif Hazırlama</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <strong>Ayaz Güvenlik</strong>
+  <span>Teklif hazırlama paneli</span>
+</header>
+
+<main class="layout">
+  <form id="form" class="panel" autocomplete="off" onsubmit="return false">
+
+    <fieldset>
+      <legend>Müşteri bilgileri</legend>
+      <label>Firma / kurum adı<input id="firma" value="" placeholder="Örn. Başağaç Mahallesi Muhtarlığı"></label>
+      <div class="row2">
+        <label>Yetkili kişi<input id="yetkili" placeholder="Ad Soyad"></label>
+        <label>Telefon<input id="tel" placeholder="05xx xxx xx xx"></label>
+      </div>
+      <label>E-posta<input id="eposta" type="email" placeholder="ornek@firma.com"></label>
+      <label>Adres<input id="adres" placeholder="İlçe / Ankara"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Teklif bilgileri</legend>
+      <label>Proje / konu başlığı<input id="konu" placeholder="Örn. Kamera sistemi kurulumu"></label>
+      <div class="row3">
+        <label>Tarih<input id="tarih" type="date"></label>
+        <label>Teklif no<input id="no"></label>
+        <label>Geçerlilik (gün)<input id="gecerlilik" type="number" min="1" value="5"></label>
+      </div>
+      <div class="row3">
+        <label>Teslimat<input id="teslimat" value="4-5 iş günü"></label>
+        <label>Ödeme<input id="odeme" value="Siparişle birlikte peşin"></label>
+        <label>Garanti<input id="garanti" value="2 yıl ürün ve işçilik"></label>
+      </div>
+      <label>KDV oranı
+        <select id="kdv">
+          <option value="0">KDV yok (%0)</option>
+          <option value="10">%10</option>
+          <option value="20" selected>%20</option>
+        </select>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Ürün ve hizmetler</legend>
+      <div id="items"></div>
+      <button type="button" id="addItem" class="ghost">+ Satır ekle</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Notlar ve koşullar</legend>
+      <label>Teklif notu (isteğe bağlı)<textarea id="not" rows="2" placeholder="Keşif sonucu eklenen özel notlar"></textarea></label>
+      <label>Genel koşullar (her satır bir madde)
+        <textarea id="kosullar" rows="6"></textarea>
+      </label>
+    </fieldset>
+
+    <div class="actions">
+      <button type="button" id="pdf" class="primary">PDF indir</button>
+      <button type="button" id="print" class="ghost">Yazdır</button>
+      <button type="button" id="reset" class="ghost danger">Formu temizle</button>
+    </div>
+    <p class="hint">Bilgiler yalnızca bu tarayıcıda saklanır, hiçbir yere gönderilmez.</p>
+  </form>
+
+  <section class="preview">
+    <div class="sheet-wrap"><div id="sheet" class="sheet"></div></div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
